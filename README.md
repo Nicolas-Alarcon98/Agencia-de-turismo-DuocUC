@@ -1,69 +1,70 @@
 ![Duoc UC](https://www.duoc.cl/wp-content/uploads/2022/09/logo-0.png)
-
-# 🧠 Actividad Formativa S6 – Desarrollo Orientado a Objetos I
-
+# 🧠 Llanquihue Tour – Desarrollo Orientado a Objetos I
+**Actividad actual:** Formativa Semana 7 – Aplicando polimorfismo y colecciones genéricas
 ## 👤 Autor del proyecto
-
 - **Nombre completo:** Nicolas Alarcón
 - **Sección:**
 - **Carrera:** Analista programador
 - **Sede:** Online
-
 ---
-
 ## 📘 Descripción general del sistema
-
-Este proyecto corresponde a la actividad de la Semana 6 de la asignatura _Desarrollo Orientado a Objetos I_. En el caso de **Llanquihue Tour**, se modelan servicios turísticos mediante una jerarquía de clases: una superclase contiene los datos comunes y tres subclases agregan información propia.
-
+El proyecto desarrolla funcionalidades para la agencia **Llanquihue Tour** a lo largo de las actividades de la asignatura. Incluye el registro y consulta de personas, además de una jerarquía de servicios turísticos que usa herencia, sobrescritura y polimorfismo.
+En la Semana 7, `GestorServicios` reúne distintos servicios en una `List<ServicioTuristico>`. `ui.Main` recorre esa lista y llama a `mostrarInformacion()`, cuyo comportamiento depende del tipo real de cada servicio.
 ## 🧱 Estructura general del proyecto
-
 ```plaintext
-📁 LlanquihueTourApp/
-└── src/
-    ├── model/          # ServicioTuristico y sus subclases
-    ├── data/           # Creación de servicios de ejemplo
-    └── ui/             # Main de la actividad S6
+📁 Agencia-de-turismo-DuocUC/
+├── README.md
+└── 📁 LlanquihueTourApp/
+    ├── datos/              # Datos de personas para la actividad anterior
+    └── src/
+        ├── app/            # Main del menú de personas
+        ├── data/           # GestorServicios
+        ├── model/          # Personas y servicios turísticos
+        ├── service/        # Gestión y lectura de personas
+        ├── ui/             # Main de la actividad S7
+        └── util/           # Validaciones
 ```
-
-El proyecto conserva además las clases y paquetes de actividades anteriores (`app`, `service` y `util`).
-
-### Clases implementadas para S6
-
-| Clase | Paquete | Descripción |
-| ----- | ------- | ----------- |
-| `ServicioTuristico` | `model` | Superclase con nombre y duración en horas. |
-| `RutaGastronomica` | `model` | Hereda el servicio y agrega el número de paradas. |
-| `PaseoLacustre` | `model` | Hereda el servicio y agrega el tipo de embarcación. |
-| `ExcursionCultural` | `model` | Hereda el servicio y agrega un lugar histórico. |
-| `GestorServicios` | `data` | Crea dos ejemplos de cada subclase. |
-| `Main` | `ui` | Muestra los servicios de ejemplo por consola. |
-
-## ⚙️ Instrucciones para ejecutar el proyecto
-
-1. Abre `LlanquihueTourApp` en IntelliJ IDEA.
-2. Verifica que el proyecto utilice JDK 17 o superior.
-3. Abre `src/ui/Main.java` y ejecuta su método `main` con el ícono verde. También puedes seleccionar `ui.Main` en la configuración de ejecución.
-4. Revisa la salida en la consola de IntelliJ.
-
-El archivo `src/app/Main.java` es el punto de entrada de una actividad anterior. Para ejecutar S6, selecciona `ui.Main`.
-
-### Salida esperada
-
+### Clases principales
+| Paquete | Clase | Descripción |
+| ------- | ----- | ----------- |
+| `model` | `ServicioTuristico` | Superclase con nombre, duración y `mostrarInformacion()`. |
+| `model` | `RutaGastronomica` | Servicio con número de paradas; sobrescribe `mostrarInformacion()`. |
+| `model` | `PaseoLacustre` | Servicio con tipo de embarcación; sobrescribe `mostrarInformacion()`. |
+| `model` | `ExcursionCultural` | Servicio con lugar histórico; sobrescribe `mostrarInformacion()`. |
+| `data` | `GestorServicios` | Crea y devuelve una `List<ServicioTuristico>` con seis ejemplos. |
+| `ui` | `Main` | Recorre la lista y muestra cada servicio de forma polimórfica. |
+| `model` | `Persona`, `Cliente`, `Empleado`, `GuiaTuristico`, `Direccion` | Modelos de personas y sus relaciones de la actividad anterior. |
+| `service` | `GestorPersonas`, `LectorPersonas` | Carga y consulta personas desde el archivo CSV. |
+| `util` | `Validador` | Validaciones reutilizadas por los modelos y servicios. |
+## ⚙️ Instrucciones para compilar y ejecutar
+1. Clona el repositorio desde GitHub:
+   ```bash
+   git clone https://github.com/Nicolas-Alarcon98/Agencia-de-turismo-DuocUC.git
+   ```
+2. Abre `LlanquihueTourApp` en IntelliJ IDEA y usa JDK 17 o superior.
+3. Para compilar todas las clases, abre PowerShell en la carpeta `LlanquihueTourApp` y ejecuta:
+   ```powershell
+   $archivos = Get-ChildItem src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+   javac -encoding UTF-8 -d out $archivos
+   ```
+4. Ejecuta la actividad actual, Semana 7:
+   ```powershell
+   java -cp out ui.Main
+   ```
+   En IntelliJ IDEA, también puedes abrir `src/ui/Main.java` y ejecutar su método `main`.
+`app.Main` sigue disponible para ejecutar el menú de gestión de personas de la actividad anterior. Para esa versión, usa `java -cp out app.Main`.
+### Salida esperada para S7
 ```text
 === SERVICIOS DE LLANQUIHUE TOUR ===
-Servicio: Sabores de Llanquihue | Duración: 3 horas | Número de paradas: 4
-Servicio: Cocina del Lago | Duración: 2 horas | Número de paradas: 3
-Servicio: Navegación por el lago | Duración: 2 horas | Embarcación: Catamarán
-Servicio: Atardecer en el lago | Duración: 1 hora | Embarcación: Lancha
-Servicio: Historia de Frutillar | Duración: 3 horas | Lugar histórico: Teatro del Lago
-Servicio: Patrimonio de Puerto Varas | Duración: 2 horas | Lugar histórico: Iglesia del Sagrado Corazón
+Ruta gastronómica: Servicio: Sabores de Llanquihue | Duración: 3 horas | Número de paradas: 4
+Ruta gastronómica: Servicio: Cocina del Lago | Duración: 2 horas | Número de paradas: 3
+Paseo lacustre: Servicio: Navegación por el lago | Duración: 2 horas | Embarcación: Catamarán
+Paseo lacustre: Servicio: Atardecer en el lago | Duración: 1 hora | Embarcación: Lancha
+Excursión cultural: Servicio: Historia de Frutillar | Duración: 3 horas | Lugar histórico: Teatro del Lago
+Excursión cultural: Servicio: Patrimonio de Puerto Varas | Duración: 2 horas | Lugar histórico: Iglesia del Sagrado Corazón
 ```
-
 ---
-
-**Repositorio GitHub:** LlanquihueTourApp  
+**Repositorio GitHub:** [Agencia-de-turismo-DuocUC](https://github.com/Nicolas-Alarcon98/Agencia-de-turismo-DuocUC)
 **Fecha de entrega:** [Pendiente]
-
 ---
-
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Formativa S6
+© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Formativa S7
