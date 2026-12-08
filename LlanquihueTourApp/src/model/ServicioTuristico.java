@@ -25,6 +25,10 @@ public class ServicioTuristico {
         this.duracionHoras = duracionHoras;
     }
 
+    public void mostrarInformacion() {
+        System.out.println(toString());
+    }
+
     @Override
     public String toString() {
         return "Servicio: " + nombre + " | Duración: " + duracionHoras
