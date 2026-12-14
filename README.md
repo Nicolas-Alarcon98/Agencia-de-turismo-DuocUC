@@ -1,70 +1,65 @@
 ![Duoc UC](https://www.duoc.cl/wp-content/uploads/2022/09/logo-0.png)
-# 🧠 Llanquihue Tour – Desarrollo Orientado a Objetos I
-**Actividad actual:** Formativa Semana 7 – Aplicando polimorfismo y colecciones genéricas
+
+# 🧠 Actividad Sumativa S8 – Desarrollo Orientado a Objetos I
+
 ## 👤 Autor del proyecto
+
 - **Nombre completo:** Nicolas Alarcón
 - **Sección:**
 - **Carrera:** Analista programador
 - **Sede:** Online
+
 ---
+
 ## 📘 Descripción general del sistema
-El proyecto desarrolla funcionalidades para la agencia **Llanquihue Tour** a lo largo de las actividades de la asignatura. Incluye el registro y consulta de personas, además de una jerarquía de servicios turísticos que usa herencia, sobrescritura y polimorfismo.
-En la Semana 7, `GestorServicios` reúne distintos servicios en una `List<ServicioTuristico>`. `ui.Main` recorre esa lista y llama a `mostrarInformacion()`, cuyo comportamiento depende del tipo real de cada servicio.
+
+Esta versión de **Llanquihue Tour** integra la interfaz `Registrable`, una colección polimórfica de entidades y una interfaz gráfica sencilla. Desde la ventana se pueden agregar guías turísticos y vehículos y consultar el resumen de las entidades registradas.
+
 ## 🧱 Estructura general del proyecto
+
 ```plaintext
-📁 Agencia-de-turismo-DuocUC/
-├── README.md
-└── 📁 LlanquihueTourApp/
-    ├── datos/              # Datos de personas para la actividad anterior
-    └── src/
-        ├── app/            # Main del menú de personas
-        ├── data/           # GestorServicios
-        ├── model/          # Personas y servicios turísticos
-        ├── service/        # Gestión y lectura de personas
-        ├── ui/             # Main de la actividad S7
-        └── util/           # Validaciones
+📁 LlanquihueTourApp/
+└── src/
+    ├── model/          # Interfaz y modelos del sistema
+    ├── data/           # Gestores de entidades y servicios
+    └── ui/             # Ventana gráfica y Main
 ```
-### Clases principales
-| Paquete | Clase | Descripción |
-| ------- | ----- | ----------- |
-| `model` | `ServicioTuristico` | Superclase con nombre, duración y `mostrarInformacion()`. |
-| `model` | `RutaGastronomica` | Servicio con número de paradas; sobrescribe `mostrarInformacion()`. |
-| `model` | `PaseoLacustre` | Servicio con tipo de embarcación; sobrescribe `mostrarInformacion()`. |
-| `model` | `ExcursionCultural` | Servicio con lugar histórico; sobrescribe `mostrarInformacion()`. |
-| `data` | `GestorServicios` | Crea y devuelve una `List<ServicioTuristico>` con seis ejemplos. |
-| `ui` | `Main` | Recorre la lista y muestra cada servicio de forma polimórfica. |
-| `model` | `Persona`, `Cliente`, `Empleado`, `GuiaTuristico`, `Direccion` | Modelos de personas y sus relaciones de la actividad anterior. |
-| `service` | `GestorPersonas`, `LectorPersonas` | Carga y consulta personas desde el archivo CSV. |
-| `util` | `Validador` | Validaciones reutilizadas por los modelos y servicios. |
+
+### Clases e interfaz utilizadas
+
+| Clase o interfaz | Paquete | Descripción |
+| ---------------- | ------- | ----------- |
+| `Registrable` | `model` | Define el método `mostrarResumen()`. |
+| `Persona` y sus subclases | `model` | Mantienen la jerarquía existente y generan resúmenes. |
+| `Vehiculo` | `model` | Entidad con patente, modelo y año. |
+| `ColaboradorExterno` | `model` | Entidad con nombre, empresa y servicio. |
+| `ServicioTuristico` y subclases | `model` | Servicios turísticos integrados a `Registrable`. |
+| `GestorEntidades` | `data` | Guarda entidades en un `ArrayList<Registrable>` y usa `instanceof` para evitar RUT de guías, patentes de vehículos y colaboradores duplicados. |
+| `VentanaEntidades` | `ui` | Formulario simple para agregar guías y vehículos y ver registros. |
+| `Main` | `ui` | Inicia la ventana gráfica. |
+
 ## ⚙️ Instrucciones para compilar y ejecutar
-1. Clona el repositorio desde GitHub:
-   ```bash
-   git clone https://github.com/Nicolas-Alarcon98/Agencia-de-turismo-DuocUC.git
-   ```
-2. Abre `LlanquihueTourApp` en IntelliJ IDEA y usa JDK 17 o superior.
-3. Para compilar todas las clases, abre PowerShell en la carpeta `LlanquihueTourApp` y ejecuta:
-   ```powershell
-   $archivos = Get-ChildItem src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
-   javac -encoding UTF-8 -d out $archivos
-   ```
-4. Ejecuta la actividad actual, Semana 7:
-   ```powershell
-   java -cp out ui.Main
-   ```
-   En IntelliJ IDEA, también puedes abrir `src/ui/Main.java` y ejecutar su método `main`.
-`app.Main` sigue disponible para ejecutar el menú de gestión de personas de la actividad anterior. Para esa versión, usa `java -cp out app.Main`.
-### Salida esperada para S7
-```text
-=== SERVICIOS DE LLANQUIHUE TOUR ===
-Ruta gastronómica: Servicio: Sabores de Llanquihue | Duración: 3 horas | Número de paradas: 4
-Ruta gastronómica: Servicio: Cocina del Lago | Duración: 2 horas | Número de paradas: 3
-Paseo lacustre: Servicio: Navegación por el lago | Duración: 2 horas | Embarcación: Catamarán
-Paseo lacustre: Servicio: Atardecer en el lago | Duración: 1 hora | Embarcación: Lancha
-Excursión cultural: Servicio: Historia de Frutillar | Duración: 3 horas | Lugar histórico: Teatro del Lago
-Excursión cultural: Servicio: Patrimonio de Puerto Varas | Duración: 2 horas | Lugar histórico: Iglesia del Sagrado Corazón
+
+1. Abre `LlanquihueTourApp` en IntelliJ IDEA y verifica que utilice JDK 17 o superior.
+2. Ejecuta `src/ui/Main.java` con el ícono verde. Asegúrate de seleccionar `ui.Main`, no `app.Main`.
+
+Desde PowerShell, ubicado en la raíz del proyecto, también puedes ejecutar:
+
+```powershell
+$archivos = Get-ChildItem src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -d out $archivos
+java -cp out ui.Main
 ```
+
+La ventana permite ingresar una guía o un vehículo; la lista de resúmenes se actualiza automáticamente.
+
+
 ---
+
 **Repositorio GitHub:** [Agencia-de-turismo-DuocUC](https://github.com/Nicolas-Alarcon98/Agencia-de-turismo-DuocUC)
 **Fecha de entrega:** [Pendiente]
+
 ---
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Formativa S7
+
+© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Sumativa S8
+
