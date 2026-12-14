@@ -28,6 +28,10 @@ public class Cliente extends Persona {
     public String getRol() {
         return "Cliente";
     }
+    @Override
+    public String mostrarResumen() {
+        return "Cliente: " + toString();
+    }
 
     @Override
     public String toString() {

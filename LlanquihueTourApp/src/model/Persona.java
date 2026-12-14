@@ -6,7 +6,7 @@ import util.Validador;
  * Clase base que representa a una persona vinculada a Llanquihue Tour.
  * Contiene una Direccion (relación de composición).
  */
-public class Persona {
+public class Persona implements Registrable {
     private String rut;
     private String nombre;
     private String telefono;
@@ -55,6 +55,11 @@ public class Persona {
      */
     public String getRol() {
         return "Persona";
+    }
+
+    @Override
+    public String mostrarResumen() {
+        return "Persona: " + toString();
     }
 
     @Override

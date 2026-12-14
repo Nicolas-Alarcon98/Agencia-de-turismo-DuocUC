@@ -20,6 +20,10 @@ public class ExcursionCultural extends ServicioTuristico {
     public void mostrarInformacion() {
         System.out.println("Excursión cultural: " + this);
     }
+    @Override
+    public String mostrarResumen() {
+        return "Excursión cultural: " + toString();
+    }
 
     @Override
     public String toString() {

@@ -20,6 +20,10 @@ public class PaseoLacustre extends ServicioTuristico {
     public void mostrarInformacion() {
         System.out.println("Paseo lacustre: " + this);
     }
+    @Override
+    public String mostrarResumen() {
+        return "Paseo lacustre: " + toString();
+    }
 
     @Override
     public String toString() {

@@ -37,6 +37,10 @@ public class Empleado extends Persona {
     public String getRol() {
         return "Empleado";
     }
+    @Override
+    public String mostrarResumen() {
+        return "Empleado: " + toString();
+    }
 
     @Override
     public String toString() {

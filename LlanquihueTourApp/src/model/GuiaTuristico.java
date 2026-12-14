@@ -37,6 +37,10 @@ public class GuiaTuristico extends Empleado {
     public String getRol() {
         return "Guía turístico";
     }
+    @Override
+    public String mostrarResumen() {
+        return "Guía turístico: " + toString();
+    }
 
     @Override
     public String toString() {

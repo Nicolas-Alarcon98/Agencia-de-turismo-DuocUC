@@ -20,6 +20,10 @@ public class RutaGastronomica extends ServicioTuristico {
     public void mostrarInformacion() {
         System.out.println("Ruta gastronómica: " + this);
     }
+    @Override
+    public String mostrarResumen() {
+        return "Ruta gastronómica: " + toString();
+    }
 
     @Override
     public String toString() {

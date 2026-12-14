@@ -1,6 +1,6 @@
 ![Duoc UC](https://www.duoc.cl/wp-content/uploads/2022/09/logo-0.png)
 
-# 🧠 Actividad Formativa S7 – Desarrollo Orientado a Objetos I
+# 🧠 Actividad Sumativa S8 – Desarrollo Orientado a Objetos I
 
 ## 👤 Autor del proyecto
 
@@ -13,66 +13,52 @@
 
 ## 📘 Descripción general del sistema
 
-Esta semana se amplía el sistema de **Llanquihue Tour** para reunir distintos tipos de servicios turísticos en una colección `List<ServicioTuristico>`. Cada subclase sobrescribe `mostrarInformacion()` para mostrar sus datos específicos cuando se recorre la lista mediante referencias de tipo `ServicioTuristico`.
+Esta versión de **Llanquihue Tour** integra la interfaz `Registrable`, una colección polimórfica de entidades y una interfaz gráfica sencilla. Desde la ventana se pueden agregar guías turísticos y vehículos y consultar el resumen de las entidades registradas.
 
 ## 🧱 Estructura general del proyecto
 
 ```plaintext
 📁 LlanquihueTourApp/
 └── src/
-    ├── model/          # Jerarquía de servicios turísticos y modelos anteriores
-    ├── data/           # Gestor de servicios turísticos
-    ├── ui/             # Main de la actividad S7
-    ├── app/            # Main de la actividad anterior
-    ├── service/        # Gestor y lector de personas
-    └── util/            # Validaciones
+    ├── model/          # Interfaz y modelos del sistema
+    ├── data/           # Gestores de entidades y servicios
+    └── ui/             # Ventana gráfica y Main
 ```
 
-### Clases implementadas para S7
+### Clases e interfaz utilizadas
 
-| Clase | Paquete | Descripción |
-| ----- | ------- | ----------- |
-| `ServicioTuristico` | `model` | Superclase con un método base `mostrarInformacion()`. |
-| `RutaGastronomica` | `model` | Sobrescribe el método y muestra sus paradas. |
-| `PaseoLacustre` | `model` | Sobrescribe el método y muestra su embarcación. |
-| `ExcursionCultural` | `model` | Sobrescribe el método y muestra el lugar histórico. |
-| `GestorServicios` | `data` | Crea seis servicios y los devuelve en una `List<ServicioTuristico>`. |
-| `Main` | `ui` | Recorre la lista e invoca `mostrarInformacion()` polimórficamente. |
+| Clase o interfaz | Paquete | Descripción |
+| ---------------- | ------- | ----------- |
+| `Registrable` | `model` | Define el método `mostrarResumen()`. |
+| `Persona` y sus subclases | `model` | Mantienen la jerarquía existente y generan resúmenes. |
+| `Vehiculo` | `model` | Entidad con patente, modelo y año. |
+| `ColaboradorExterno` | `model` | Entidad con nombre, empresa y servicio. |
+| `ServicioTuristico` y subclases | `model` | Servicios turísticos integrados a `Registrable`. |
+| `GestorEntidades` | `data` | Guarda entidades en un `ArrayList<Registrable>` y usa `instanceof` para evitar RUT de guías, patentes de vehículos y colaboradores duplicados. |
+| `VentanaEntidades` | `ui` | Formulario simple para agregar guías y vehículos y ver registros. |
+| `Main` | `ui` | Inicia la ventana gráfica. |
 
 ## ⚙️ Instrucciones para compilar y ejecutar
 
 1. Abre `LlanquihueTourApp` en IntelliJ IDEA y verifica que utilice JDK 17 o superior.
-2. Desde la terminal, ubícate en la carpeta raíz del proyecto y compila:
+2. Ejecuta `src/ui/Main.java` con el ícono verde. Asegúrate de seleccionar `ui.Main`, no `app.Main`.
 
-   ```bash
-   javac -encoding UTF-8 -d out -sourcepath src src/ui/Main.java
-   ```
+Desde PowerShell, ubicado en la raíz del proyecto, también puedes ejecutar:
 
-3. Ejecuta la actividad S7:
-
-   ```bash
-   java -cp out ui.Main
-   ```
-
-También puedes abrir `src/ui/Main.java` y ejecutar su método `main` con el ícono verde. `src/app/Main.java` corresponde a la actividad anterior.
-
-### Salida esperada
-
-```text
-=== SERVICIOS DE LLANQUIHUE TOUR ===
-Ruta gastronómica: Servicio: Sabores de Llanquihue | Duración: 3 horas | Número de paradas: 4
-Ruta gastronómica: Servicio: Cocina del Lago | Duración: 2 horas | Número de paradas: 3
-Paseo lacustre: Servicio: Navegación por el lago | Duración: 2 horas | Embarcación: Catamarán
-Paseo lacustre: Servicio: Atardecer en el lago | Duración: 1 hora | Embarcación: Lancha
-Excursión cultural: Servicio: Historia de Frutillar | Duración: 3 horas | Lugar histórico: Teatro del Lago
-Excursión cultural: Servicio: Patrimonio de Puerto Varas | Duración: 2 horas | Lugar histórico: Iglesia del Sagrado Corazón
+```powershell
+$archivos = Get-ChildItem src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -d out $archivos
+java -cp out ui.Main
 ```
+
+La ventana permite ingresar una guía o un vehículo; la lista de resúmenes se actualiza automáticamente.
+
 
 ---
 
-**Repositorio GitHub:** LlanquihueTourApp  
+**Repositorio GitHub:** [Agencia-de-turismo-DuocUC](https://github.com/Nicolas-Alarcon98/Agencia-de-turismo-DuocUC)
 **Fecha de entrega:** [Pendiente]
 
 ---
 
-© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Formativa S7
+© Duoc UC | Escuela de Informática y Telecomunicaciones | Actividad Sumativa S8

@@ -1,6 +1,6 @@
 package model;
 
-public class ServicioTuristico {
+public class ServicioTuristico implements Registrable {
     private String nombre;
     private int duracionHoras;
 
@@ -23,6 +23,11 @@ public class ServicioTuristico {
 
     public void setDuracionHoras(int duracionHoras) {
         this.duracionHoras = duracionHoras;
+    }
+
+    @Override
+    public String mostrarResumen() {
+        return "Servicio turístico: " + toString();
     }
 
     public void mostrarInformacion() {
